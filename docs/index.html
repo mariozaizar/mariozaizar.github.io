@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (_) {}
+    </script>
+    <title>Mario Zaizar — Staff Software Engineer &amp; Open-Source Maintainer</title>
+    <meta
+      name="description"
+      content="Mario Zaizar is a Staff Software Engineer in California building developer tools and open-source email editor extensions for VS Code, Zed, Sublime Text, TextMate, and Pulsar."
+    >
+    <link rel="icon" type="image/png" href="images/light.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mario Zaizar">
+    <meta
+      property="og:description"
+      content="Staff Software Engineer in California and maintainer of open-source email tooling across modern code editors."
+    >
+    <meta property="og:url" content="https://www.mariozaizar.com/">
+    <meta property="og:image" content="https://www.mariozaizar.com/images/light.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Mario Zaizar">
+    <meta
+      name="twitter:description"
+      content="Staff Software Engineer in California and maintainer of open-source email tooling across modern code editors."
+    >
+    <meta name="twitter:image" content="https://www.mariozaizar.com/images/light.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js" defer></script>
+    <script src="showcase.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <div class="brand">
+          <img
+            class="brand-icon theme-img-light"
+            src="images/light.png"
+            alt=""
+            width="32"
+            height="32"
+            decoding="async"
+          >
+          <img
+            class="brand-icon theme-img-dark"
+            src="images/dark.png"
+            alt=""
+            width="32"
+            height="32"
+            decoding="async"
+          >
+          <span class="brand-name">About Me</span>
+        </div>
+
+        <nav class="nav-actions" aria-label="Primary">
+          <a
+            class="nav-sponsor"
+            href="https://github.com/sponsors/mariozaizar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="sponsor-heart"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+            <span>Sponsor</span>
+          </a>
+
+          <div class="nav-icons">
+            <button
+              type="button"
+              id="theme-toggle"
+              class="icon-button"
+              title="Toggle color theme"
+            >
+              <span class="theme-option theme-option-to-dark">
+                <svg
+                  class="nav-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="sr-only">Switch to dark theme</span>
+              </span>
+              <span class="theme-option theme-option-to-light">
+                <svg
+                  class="nav-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <span class="sr-only">Switch to light theme</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-media">
+            <figure class="profile-photo-frame">
+              <img
+                class="profile-photo theme-img-light"
+                src="images/light.png"
+                alt="Portrait of Mario Zaizar"
+                width="385"
+                height="385"
+                decoding="async"
+                fetchpriority="high"
+              >
+              <img
+                class="profile-photo theme-img-dark"
+                src="images/dark.png"
+                alt="Portrait of Mario Zaizar"
+                width="385"
+                height="385"
+                decoding="async"
+                fetchpriority="high"
+              >
+              <figcaption class="polaroid-caption">est. 1983</figcaption>
+            </figure>
+          </div>
+
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title">
+              Hi, I&rsquo;m <span class="accent-text">Mario Zaizar</span>.
+            </h1>
+            <div class="hero-bio">
+              <p>
+                Originally from M&eacute;xico, I&rsquo;m a husband and dad who enjoys 3D printing,
+                camping, gaming, and riding Onewheels in my free time.
+              </p>
+              <p>
+                I&rsquo;m a Staff Software Engineer based in California, and I&rsquo;ve spent the
+                past 11 years at
+                <a
+                  class="inline-link"
+                  href="https://www.zendesk.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Zendesk</a>
+                building email-processing systems at scale.
+              </p>
+              <p>
+                On nights and weekends, I maintain a family of open-source tools for
+                <a
+                  class="inline-link"
+                  href="https://mariozaizar.github.io/vscode-email/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >VS Code</a>,
+                <a
+                  class="inline-link"
+                  href="https://mariozaizar.github.io/zed-email/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Zed</a>,
+                <a
+                  class="inline-link"
+                  href="https://mariozaizar.github.io/email.sublime-syntax/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Sublime Text</a>, and
+                <a
+                  class="inline-link"
+                  href="https://mariozaizar.github.io/language-eml/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Pulsar</a>&mdash;bringing feature-rich email extensions to the editors developers
+                use every day.
+              </p>
+            </div>
+
+            <div class="social-links" aria-label="Profile links">
+              <a
+                class="button button-primary"
+                href="https://www.linkedin.com/in/mariozaizar/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  ></path>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/mariozaizar"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Personal GitHub"
+              >
+                <svg class="button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                  ></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <div class="hero-email-wrap">
+                <span
+                  id="hero-email-copy-feedback"
+                  class="copy-toast copy-toast-above"
+                  role="status"
+                  aria-live="polite"
+                ></span>
+                <button
+                  type="button"
+                  class="button button-secondary"
+                  data-copy-email
+                  data-user="mariozaizar"
+                  data-domain="gmail.com"
+                  data-feedback-id="hero-email-copy-feedback"
+                  aria-label="Copy email address"
+                  title="Copy email address"
+                >
+                  <svg
+                    class="button-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>Email Me</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="email-toolkit" class="toolkit" aria-labelledby="toolkit-heading" data-showcase>
+        <div class="container">
+          <div class="toolkit-hero">
+            <div class="toolkit-copy">
+              <span class="toolkit-eyebrow">Featured Project</span>
+              <h2 id="toolkit-heading" class="toolkit-title">
+                Feature-rich email support for
+                <span class="toolkit-word-wrap" aria-hidden="true"><span class="toolkit-word" data-showcase-word>VS Code</span></span>
+                <span class="sr-only">VS Code, Sublime Text, Zed, and Pulsar</span>
+              </h2>
+              <p class="toolkit-lead">
+                Built on open RFC standards, with MIME tooling for highlighting, outlines, hover previews, decoders, attachment export, delivery reports, and anonymization, built natively for each editor you already use.
+              </p>
+              <div class="toolkit-tabs" role="group" aria-label="Editor extensions">
+                <a class="showcase-tab is-active" data-editor="vscode" href="https://mariozaizar.github.io/vscode-email/" target="_blank" rel="noopener noreferrer">VS Code</a>
+                <a class="showcase-tab" data-editor="sublime" href="https://mariozaizar.github.io/email.sublime-syntax/" target="_blank" rel="noopener noreferrer">Sublime Text</a>
+                <a class="showcase-tab" data-editor="zed" href="https://mariozaizar.github.io/zed-email/" target="_blank" rel="noopener noreferrer">Zed</a>
+                <a class="showcase-tab" data-editor="pulsar" href="https://mariozaizar.github.io/language-eml/" target="_blank" rel="noopener noreferrer">Pulsar</a>
+              </div>
+            </div>
+            <div class="toolkit-media">
+              <div class="toolkit-window">
+                <a class="showcase-shot is-active" data-editor="vscode" href="https://mariozaizar.github.io/vscode-email/" target="_blank" rel="noopener noreferrer">
+                  <img class="theme-img-light" src="images/editors/vscode-light.png" alt="vscode-email running in VS Code, light theme" width="1280" height="778" loading="eager" decoding="async">
+                  <img class="theme-img-dark" src="images/editors/vscode-dark.png" alt="vscode-email running in VS Code, dark theme" width="1280" height="778" loading="eager" decoding="async">
+                </a>
+                <a class="showcase-shot" data-editor="zed" href="https://mariozaizar.github.io/zed-email/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                  <img class="theme-img-light" src="images/editors/zed-light.png" alt="zed-email running in Zed, light theme" width="1280" height="778" loading="lazy" decoding="async">
+                  <img class="theme-img-dark" src="images/editors/zed-dark.png" alt="zed-email running in Zed, dark theme" width="1280" height="778" loading="lazy" decoding="async">
+                </a>
+                <a class="showcase-shot" data-editor="sublime" href="https://mariozaizar.github.io/email.sublime-syntax/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                  <img class="theme-img-light" src="images/editors/sublime-light.png" alt="email.sublime-syntax running in Sublime Text, light theme" width="1280" height="778" loading="lazy" decoding="async">
+                  <img class="theme-img-dark" src="images/editors/sublime-dark.png" alt="email.sublime-syntax running in Sublime Text, dark theme" width="1280" height="778" loading="lazy" decoding="async">
+                </a>
+                <a class="showcase-shot" data-editor="pulsar" href="https://mariozaizar.github.io/language-eml/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                  <img class="theme-img-light" src="images/editors/pulsar-light.png" alt="language-eml running in Pulsar, light theme" width="1280" height="778" loading="lazy" decoding="async">
+                  <img class="theme-img-dark" src="images/editors/pulsar-dark.png" alt="language-eml running in Pulsar, dark theme" width="1280" height="778" loading="lazy" decoding="async">
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolkit-matrix">
+            <h3 class="toolkit-matrix-title">Feature matrix</h3>
+            <p class="toolkit-matrix-desc">
+              Where each editor stands today. <strong>Partial</strong> means available with limits
+              (for example, Sublime Text&nbsp;3 only, not TextMate&nbsp;2).
+            </p>
+            <div class="matrix-scroll" tabindex="0" role="region" aria-label="Feature matrix by editor">
+              <table class="matrix-table">
+                <thead><tr><th scope="col">Feature</th><th scope="col">VS Code</th><th scope="col">Zed</th><th scope="col">Sublime Text 4</th><th scope="col">Pulsar</th><th scope="col">ST3 / TextMate</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Syntax highlighting (RFC 5322 headers)</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td></tr>
+                  <tr><th scope="row">Nested MIME &amp; embedded languages</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td></tr>
+                  <tr><th scope="row">Outline &amp; symbol navigation</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td></tr>
+                  <tr><th scope="row">Code folding</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-partial">Partial</span></td></tr>
+                  <tr><th scope="row">Hover previews (Base64, dates)</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-partial">Partial</span></td></tr>
+                  <tr><th scope="row">In-place MIME decoders</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-partial">Partial</span></td></tr>
+                  <tr><th scope="row">Save attachments</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-partial">Partial</span></td></tr>
+                  <tr><th scope="row">Live HTML preview</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-missing">Missing</span></td></tr>
+                  <tr><th scope="row">Delivery reports</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-missing">Missing</span></td></tr>
+                  <tr><th scope="row">Email anonymizer</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-missing">Missing</span></td></tr>
+                  <tr><th scope="row">Snippets &amp; templates</th><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-full">Full</span></td><td><span class="matrix-status matrix-missing">Missing</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="showcase-data">[
+{"key":"vscode","name":"VS Code","repo":"vscode-email","url":"https://mariozaizar.github.io/vscode-email/"},
+{"key":"sublime","name":"Sublime","repo":"email.sublime-syntax","url":"https://mariozaizar.github.io/email.sublime-syntax/"},
+{"key":"zed","name":"Zed","repo":"zed-email","url":"https://mariozaizar.github.io/zed-email/"},
+{"key":"pulsar","name":"Pulsar","repo":"language-eml","url":"https://mariozaizar.github.io/language-eml/"}
+]</script>
+      </section>
+
+      <section class="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="projects-heading" class="section-heading">Open Source Projects</h2>
+            <p class="section-subheading">
+              Thanks again for considering becoming my
+              <a
+                class="inline-link"
+                href="https://github.com/sponsors/mariozaizar"
+                target="_blank"
+                rel="noopener noreferrer"
+              >sponsor</a>.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <a
+              class="project-card"
+              href="https://mariozaizar.github.io/vscode-email/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span class="project-badge">VS Code</span>
+              </div>
+              <h3 class="project-title">
+                <span>vscode-email</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                Feature-rich email support for Visual Studio Code and Open VSX, including MIME
+                highlighting, folding, and preview tooling.
+              </p>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://mariozaizar.github.io/zed-email/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+                <span class="project-badge">Zed</span>
+              </div>
+              <h3 class="project-title">
+                <span>zed-email</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                Native email language extension for the Zed editor with fast Tree-sitter powered
+                syntax highlighting for raw messages.
+              </p>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://mariozaizar.github.io/email.sublime-syntax/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="project-badge">Sublime Text 4</span>
+              </div>
+              <h3 class="project-title">
+                <span>email.sublime-syntax</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                Modern email syntax definition for Sublime Text 4 and <code>bat</code> covering
+                RFC 5322 headers, multipart boundaries, and embedded parts.
+              </p>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://mariozaizar.github.io/language-eml/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+                    <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+                    <path d="M3 12h18"></path>
+                  </svg>
+                </div>
+                <span class="project-badge">Pulsar &amp; Atom</span>
+              </div>
+              <h3 class="project-title">
+                <span>language-eml</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                Feature-rich email support for Pulsar and Atom with RFC 5322/MIME highlighting,
+                hover previews, live HTML preview, delivery reports, and anonymization.
+              </p>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/mariozaizar/eml-tmLanguage"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </div>
+                <span class="project-badge">TextMate 2</span>
+              </div>
+              <h3 class="project-title">
+                <span>eml-tmLanguage</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                TextMate grammar bundle delivering email syntax support for Sublime Text 3 and
+                TextMate 2.
+              </p>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/mariozaizar/emails"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="project-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <span class="project-badge">Fixtures</span>
+              </div>
+              <h3 class="project-title">
+                <span>emails</span>
+                <span class="project-arrow" aria-hidden="true">&nearr;</span>
+              </h3>
+              <p class="project-desc">
+                Curated collection of sanitized <code>.eml</code> test fixtures used to validate
+                parsers, grammars, and real-world MIME edge cases.
+              </p>
+            </a>
+          </div>
+
+          <div class="section-more">
+            <a
+              class="section-more-link"
+              href="https://github.com/mariozaizar?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View all repositories on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="work-heading" class="section-heading">Work &amp; Career</h2>
+          </div>
+
+          <div class="work-list">
+            <article class="work-item">
+              <div class="work-item-header">
+                <h3 class="work-role">Zendesk</h3>
+                <span class="work-meta">Staff Software Engineer &middot; San Francisco HQ</span>
+              </div>
+              <p class="work-desc">
+                Building resilient backend services, messaging infrastructure, and developer
+                tooling at scale. Work-related open-source activity lives under
+                <a
+                  class="inline-link"
+                  href="https://github.com/zendesk-mzaizar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >@zendesk-mzaizar</a>.
+              </p>
+            </article>
+          </div>
+
+          <div class="recommendations" aria-label="Recommendations" data-rec-carousel>
+            <div class="recommendations-grid">
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      One of the most thorough and thoughtful engineers I know&hellip; pays close
+                      attention to detail without losing sight of the product.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;I&rsquo;ve worked with Mario for about ten years, and he is one of
+                        the most thorough and thoughtful engineers I know. He pays close attention
+                        to detail without losing sight of the product, and he cares about what the
+                        work means for the people using it as much as whether the code is right.
+                        That combination has made him one of the most valuable members of our team,
+                        and I recommend him without reservation.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <span class="recommendation-name">Sean C.</span>
+                  <span class="recommendation-role">Product Manager</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      Excellent to work with and has deep expertise across the entire email
+                      engineering stack.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;Mario is excellent to work with and has deep expertise across the
+                        entire email engineering stack, from servers and clients to message
+                        delivery and receiving.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <span class="recommendation-name">Michael G.</span>
+                  <span class="recommendation-role">Engineering Group Tech Lead</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      Consistently been an engineer I can count on&mdash;someone who genuinely
+                      cares about building securely at speed and takes ownership.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;I&rsquo;ve had the pleasure of working with Mario at Zendesk for the
+                        past eight years, going back to our early days of the Security Champions
+                        program. Throughout that time, he&rsquo;s consistently been an engineer I
+                        can count on and someone who genuinely cares about building securely at
+                        speed. One of the things I&rsquo;ve always appreciated about Mario is that
+                        he takes ownership. Whether it&rsquo;s partnering with Product Security on
+                        new initiatives, identifying opportunities to improve security, or finding
+                        practical solutions to security challenges, Mario goes above and beyond. He
+                        follows through on his commitments and naturally incorporates security into
+                        his team&rsquo;s priorities.
+                      </p>
+                      <p>
+                        Beyond his technical abilities, Mario is just a great person to work with.
+                        He&rsquo;s approachable, receptive to feedback, and always looking for ways
+                        to improve how our teams work together. He understands that security is a
+                        shared responsibility, and his actions reflect that. Having spent years
+                        working in Product Security, I know how valuable it is to have engineering
+                        partners like Mario. He&rsquo;s made my job easier, helped make our
+                        products more secure, and is someone I&rsquo;ve genuinely enjoyed working
+                        with. Any engineering team would be lucky to have him.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <span class="recommendation-name">Daniel S.</span>
+                  <span class="recommendation-role">Principal Security Engineer</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      One of those rare people who can easily work in the detail or the big
+                      picture&mdash;and switch between them with dexterity.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;Mario is one of those rare people who can easily work in the detail
+                        or the big picture both conceptually and hands-on and switch between them
+                        with dexterity. He sees how things should connect and connects them. He
+                        tirelessly does the grunt work to realize the big vision that he helped
+                        create. I would be proud to have Mario on my team anywhere, anytime. He is a
+                        pleasure to work with.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <a
+                    class="recommendation-name"
+                    href="https://www.linkedin.com/in/srvance/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Stephen V.</a>
+                  <span class="recommendation-role">
+                    Retired technologist, OSS Contributor, Book Author
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      Very approachable&hellip; collaborates with the team to come up with the most
+                      appropriate technical implementations.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;I have been lucky to work with Mario for the past 1.5 years. He is
+                        very approachable and he works closely with the product team to ensure
+                        features are implemented accordingly. As the engineering team lead for the
+                        SmartPay retail product, he collaborates with the team to come up with the
+                        most appropriate technical implementations, and he works tirelessly to
+                        ensure that the application is bug-free.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <a
+                    class="recommendation-name"
+                    href="https://www.linkedin.com/in/winnielai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Winnie L.</a>
+                  <span class="recommendation-role">CEO @ Auriga</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      An extremely talented and thorough engineer&hellip; amazed at his meticulous
+                      technical skills as well as his leadership qualities.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;Mario is an extremely talented and thorough engineer. I had the
+                        pleasure of working with him and was always amazed at his meticulous
+                        technical skills as well as his leadership qualities. He is an all-around
+                        great guy, great personality and would love the opportunity to work with him
+                        again!&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <a
+                    class="recommendation-name"
+                    href="https://www.linkedin.com/in/givp/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Giv P.</a>
+                  <span class="recommendation-role">CTO &amp; Co-Founder at Captivo Labs</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      Impressed by his ability to get things done quickly&hellip; a master of best
+                      practices happily sharing his knowledge.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;Mario is a very smart and experienced engineer. I had the pleasure to
+                        work with him on various projects as a PM at BillFloat, and was impressed by
+                        his ability to get things done quickly, to constantly look for feedback and
+                        ask relevant questions. He is also a master of best practices (Rails,
+                        Javascript, etc) happily sharing his knowledge with colleagues, and moving
+                        the team forward in terms of technology. I would love to work again with
+                        Mario in the future!&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <a
+                    class="recommendation-name"
+                    href="https://www.linkedin.com/in/jrouah/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Jeremie R.</a>
+                  <span class="recommendation-role">Product builder | ex-Turo</span>
+                </figcaption>
+              </figure>
+
+              <figure class="recommendation-card" tabindex="0">
+                <div class="recommendation-body">
+                  <div class="recommendation-highlight" aria-hidden="true">
+                    <span class="quote-mark quote-mark-open">&ldquo;</span>
+                    <p class="recommendation-pull">
+                      The kind of person that you can rely on to Get Things Done, without having to
+                      micro-manage.
+                    </p>
+                    <span class="quote-mark quote-mark-close">&rdquo;</span>
+                  </div>
+                  <div class="recommendation-full-wrap">
+                    <blockquote class="recommendation-quote">
+                      <p>
+                        &ldquo;Mario is the kind of person that you can rely on to Get Things Done,
+                        without having to micro-manage. He has been a key element in every project
+                        he has been a part of&mdash;quickly earning a Team Lead position on a very
+                        crucial phase of the ModCloth project&mdash;and has a strong sense of
+                        community, creating &lsquo;Sinatra Casts&rsquo; so Spanish-speaking
+                        engineers can enjoy its benefits.&rdquo;
+                      </p>
+                    </blockquote>
+                  </div>
+                </div>
+                <figcaption class="recommendation-author">
+                  <a
+                    class="recommendation-name"
+                    href="https://www.linkedin.com/in/estebancortes/en/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Esteban C.</a>
+                  <span class="recommendation-role">Organizational Psychologist</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="rec-dots" role="tablist" aria-label="Recommendation slides" data-rec-dots></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <p class="footer-copy">
+          &copy; 2026
+          <a
+            href="https://github.com/mariozaizar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Mario Zaizar</a>
+        </p>
+        <div class="footer-links">
+          <div class="footer-email-wrap">
+            <span id="email-copy-feedback" class="copy-toast" role="status" aria-live="polite"></span>
+            <button
+              type="button"
+              id="copy-email"
+              class="icon-button"
+              data-copy-email
+              data-user="mariozaizar"
+              data-domain="gmail.com"
+              data-feedback-id="email-copy-feedback"
+              aria-label="Copy email address"
+              title="Copy email address"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
