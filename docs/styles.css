@@ -407,7 +407,7 @@ code {
 .profile-photo-frame {
   margin: 0;
   position: relative;
-  width: clamp(220px, 26vw, 296px);
+  width: clamp(240px, 28vw, 324px);
   padding: 0.75rem 0.75rem 0.9rem;
   border-radius: 3px;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -569,6 +569,57 @@ code {
   background-color: var(--bg);
 }
 
+.project-card[hidden] {
+  display: none;
+}
+
+.projects-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: clamp(1.35rem, 2.75vw, 1.85rem);
+}
+
+.projects-pagination[hidden] {
+  display: none;
+}
+
+.projects-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.projects-page-btn:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.projects-page-btn[aria-current="page"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.projects-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .section-more {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   text-align: center;
@@ -595,6 +646,12 @@ code {
 .work {
   padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.25rem, 6vw, 4.75rem);
   border-top: 1px solid var(--border);
+}
+
+.work-summary {
+  max-width: 680px;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 .work-list {
@@ -662,18 +719,18 @@ code {
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 1.35rem;
-  max-width: 820px;
+  max-width: 960px;
   margin-inline: auto;
 }
 
 .recommendation-card {
   margin: 0;
-  height: 16.5rem;
+  height: 17.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.9rem;
-  padding: 1.5rem 1.85rem;
+  padding: 1.75rem 2.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--surface);
@@ -775,9 +832,9 @@ code {
 
 .recommendation-pull {
   margin: 0;
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.24rem);
+  font-size: clamp(1.38rem, 1.15rem + 0.85vw, 1.75rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.38;
   text-wrap: pretty;
   color: var(--text);
 }
@@ -935,7 +992,11 @@ a.recommendation-name:hover {
   }
 
   .hero-media {
-    justify-content: flex-start;
+    justify-content: center;
+  }
+
+  .hero-title {
+    text-align: center;
   }
 
   .profile-photo-frame {
@@ -1015,6 +1076,7 @@ a.recommendation-name:hover {
 /* Email Toolkit showcase */
 .toolkit {
   --ed-vscode: light-dark(#007acc, #23a9f2);
+  --ed-jetbrains: light-dark(#fe2857, #fe2857);
   --ed-zed: light-dark(#1348dc, #6094ff);
   --ed-sublime: light-dark(#c86400, #ff9800);
   --ed-pulsar: light-dark(#6d28d9, #a78bfa);
@@ -1023,8 +1085,9 @@ a.recommendation-name:hover {
   padding-block: clamp(2.75rem, 6vw, 4.5rem);
   background:
     radial-gradient(55% 85% at 8% 10%, color-mix(in srgb, var(--ed-vscode) 14%, transparent) 0%, transparent 65%),
-    radial-gradient(45% 70% at 40% 100%, color-mix(in srgb, var(--ed-zed) 12%, transparent) 0%, transparent 65%),
-    radial-gradient(45% 70% at 70% 0%, color-mix(in srgb, var(--ed-sublime) 12%, transparent) 0%, transparent 65%),
+    radial-gradient(45% 70% at 32% 0%, color-mix(in srgb, var(--ed-jetbrains) 12%, transparent) 0%, transparent 65%),
+    radial-gradient(45% 70% at 50% 100%, color-mix(in srgb, var(--ed-zed) 12%, transparent) 0%, transparent 65%),
+    radial-gradient(45% 70% at 74% 0%, color-mix(in srgb, var(--ed-sublime) 12%, transparent) 0%, transparent 65%),
     radial-gradient(55% 85% at 95% 90%, color-mix(in srgb, var(--ed-pulsar) 14%, transparent) 0%, transparent 65%),
     var(--bg);
   border-block: 1px solid var(--border);
@@ -1035,19 +1098,20 @@ a.recommendation-name:hover {
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--ed-vscode), var(--ed-zed), var(--ed-sublime), var(--ed-pulsar));
+  background: linear-gradient(90deg, var(--ed-vscode), var(--ed-jetbrains), var(--ed-sublime), var(--ed-zed), var(--ed-pulsar));
   opacity: 0.85;
 }
 
+.toolkit[data-editor="jetbrains"] { --ed: var(--ed-jetbrains); }
 .toolkit[data-editor="zed"] { --ed: var(--ed-zed); }
 .toolkit[data-editor="sublime"] { --ed: var(--ed-sublime); }
 .toolkit[data-editor="pulsar"] { --ed: var(--ed-pulsar); }
 
 .toolkit-hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-  gap: clamp(1.75rem, 4vw, 3rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.06fr);
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: end;
 }
 
 .toolkit-eyebrow {
@@ -1114,7 +1178,7 @@ a.recommendation-name:hover {
 .showcase-tab {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.78rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background-color: var(--bg);
@@ -1122,6 +1186,7 @@ a.recommendation-name:hover {
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: color 300ms ease, border-color 300ms ease, background-color 300ms ease;
@@ -1199,10 +1264,76 @@ a.recommendation-name:hover {
 
 .showcase-shot {
   grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
   opacity: 0;
   transform: scale(1.03);
   visibility: hidden;
   transition: opacity 350ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 350ms;
+}
+
+.showcase-shot:focus-visible {
+  outline: 2px solid var(--ed);
+  outline-offset: -2px;
+}
+
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 1520px);
+  max-height: 92dvh;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(13, 17, 23, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.lightbox-close:hover {
+  background-color: var(--surface);
+  border-color: var(--accent);
+}
+
+.lightbox-image {
+  max-width: min(94vw, 1520px);
+  max-height: 92dvh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
 .showcase-shot.is-active {
